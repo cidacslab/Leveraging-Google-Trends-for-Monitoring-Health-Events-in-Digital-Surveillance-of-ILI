@@ -1,0 +1,9 @@
+statistic,estimate,ci_low,ci_high,p_value
+Odds ratio of capture (stable vs not),2.166209601354489,1.3885748171282695,3.379338282041527,0.0006572740215982414
+"Difference in sensitivity (pp), state-level permutation",10.927352779306554,,,0.002759972400275997
+"Difference in PPV (pp), adjusted for category",8.54405830832278,4.426157236054682,12.66195938059088,4.7694577137362126e-05
+Interaction stability x category (smallest p),,,,0.30683594247202606
+Spearman sens x CI-LB (n = 81),0.3084417549061843,,,0.0050868607451197735
+Spearman spec x CI-LB (n = 81),0.2621576999779072,,,0.018066218908605953
+Spearman ppv x CI-LB (n = 81),0.3334877129364696,,,0.0023474733534693116
+Spearman npv x CI-LB (n = 81),0.4355467979806076,,,4.827160668708895e-05

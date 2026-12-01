@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+# PHC data cannot be shared
+data/phc_*.csv
+
+data/google_trends_cache/
+data/google_trends_weekly_state_new.csv
+results/growth_signals/growth_probability_rerun.csv

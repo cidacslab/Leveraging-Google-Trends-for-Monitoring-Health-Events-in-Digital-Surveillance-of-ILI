@@ -1,0 +1,14 @@
+# Tested with Python 3.9
+numpy==1.24.3
+pandas==1.5.1
+scipy>=1.9
+statsmodels==0.13.5
+matplotlib==3.7.1
+
+# Figure S2 only
+geopandas==1.0.1
+geobr==0.2.2
+
+# Google Trends retrieval only
+pytrends==4.9.2
+requests

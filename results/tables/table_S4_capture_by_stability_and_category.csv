@@ -1,0 +1,5 @@
+Term category,Combinations (stable / unstable),"Events captured, stable","Events captured, unstable",Missed events (stable vs unstable),Odds ratio (95% CI),Fisher exact p,Median PPV (stable vs unstable)
+Diseases,13 / 14,73/86 (84.9%),69/94 (73.4%),15.1% vs 26.6%,2.03 (0.96-4.29),0.069,88.6% vs 74.4%
+Drugs,13 / 14,75/85 (88.2%),81/99 (81.8%),11.8% vs 18.2%,1.67 (0.72-3.84),0.304,82.4% vs 76.6%
+Symptoms,9 / 18,54/59 (91.5%),93/123 (75.6%),8.5% vs 24.4%,3.48 (1.28-9.51),0.015,92.3% vs 84.3%
+All categories,35 / 46,202/230 (87.8%),243/316 (76.9%),12.2% vs 23.1%,2.17 (1.35-3.48),0.001,85.3% vs 79.8%
