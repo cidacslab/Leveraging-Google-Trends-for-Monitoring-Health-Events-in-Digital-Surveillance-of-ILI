@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import CATEGORIES, CATEGORY_LABEL, CORR, FIG_SUPP, STABILITY_THRESHOLD
+from common import save_figure, CATEGORIES, CATEGORY_LABEL, CORR, FIG_SUPP, STABILITY_THRESHOLD
 
 LAGS = [0, 1, 2, 3]
 COLORS = {0: "#d7191c", 1: "#fdae61", 2: "#2c7bb6", 3: "#946FC9"}
@@ -53,4 +53,4 @@ handles = [mlines.Line2D([], [], color=COLORS[k], marker=MARKERS[k], lw=2, marke
            for k in LAGS]
 fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=4, fontsize=12, frameon=False)
 plt.tight_layout(rect=[0, 0.05, 1, 1])
-plt.savefig(FIG_SUPP / "figS1_bootstrap_ci.png", dpi=300, bbox_inches="tight")
+save_figure(plt.gcf(), FIG_SUPP / "figS1_bootstrap_ci.png")

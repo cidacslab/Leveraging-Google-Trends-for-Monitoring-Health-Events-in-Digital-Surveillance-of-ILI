@@ -11,6 +11,8 @@ GROWTH = ROOT / "results" / "growth_signals"
 TABLES = ROOT / "results" / "tables"
 FIG_MAIN = ROOT / "figures" / "main"
 FIG_SUPP = ROOT / "figures" / "supplementary"
+FIG_HIGHRES = ROOT / "figures" / "high_resolution"   # copies for journal submission
+HIGHRES_DPI = 600
 
 STUDY_START = "2023-01-01"   # first day (Sunday) of epidemiological week 2023-01
 STUDY_END = "2025-08-10"     # first day (Sunday) of epidemiological week 2025-33
@@ -47,6 +49,23 @@ STABILITY_THRESHOLD = 0.50   # 95% CI lower bound of the median rolling correlat
 GROWTH_THRESHOLD = 0.75      # P(gamma > 0)
 MAX_LAG = 3                  # matching window, weeks
 MA_WINDOW = 5                # moving average, weeks
+
+
+def save_figure(fig, path, dpi=300):
+    """Save a figure at `path` and high-resolution copies for submission.
+
+    The copies go to figures/high_resolution/png (raster, HIGHRES_DPI) and
+    figures/high_resolution/pdf (vector, with fonts embedded as TrueType).
+    """
+    import matplotlib as mpl
+
+    path = Path(path)
+    fig.savefig(path, dpi=dpi, bbox_inches="tight")
+    with mpl.rc_context({"pdf.fonttype": 42}):
+        for ext, kw in (("png", {"dpi": HIGHRES_DPI}), ("pdf", {"metadata": {"CreationDate": None}})):
+            out = FIG_HIGHRES / ext / f"{path.stem}.{ext}"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            fig.savefig(out, bbox_inches="tight", **kw)
 
 
 def load_gt():

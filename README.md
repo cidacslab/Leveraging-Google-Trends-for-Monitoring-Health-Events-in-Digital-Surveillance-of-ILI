@@ -38,6 +38,7 @@ code/
 data/                                input data
 results/                             outputs of the scripts (correlation, growth signals, tables)
 figures/                             main and supplementary figures
+  high_resolution/                   copies for journal submission: png/ (600 dpi) and pdf/ (vector)
 ```
 
 | Manuscript item | Script | Output |
@@ -55,6 +56,8 @@ figures/                             main and supplementary figures
 | Figure S3 | `04_figures/figS3_signal_timing.py` | `figures/supplementary/` |
 
 Table 1 (search terms) corresponds to `TERMS` in `code/common.py`.
+
+Each figure script also writes high-resolution copies of its figure to `figures/high_resolution/png/` (600 dpi) and `figures/high_resolution/pdf/` (vector, fonts embedded).
 
 ## How to run
 ```

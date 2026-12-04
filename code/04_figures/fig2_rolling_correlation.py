@@ -8,7 +8,7 @@ import pandas as pd
 from matplotlib.ticker import FormatStrFormatter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import (CATEGORY_LABEL, COLOR_GT, COLOR_PHC, FIG_MAIN, MA_WINDOW, STABILITY_THRESHOLD,
+from common import (save_figure, CATEGORY_LABEL, COLOR_GT, COLOR_PHC, FIG_MAIN, MA_WINDOW, STABILITY_THRESHOLD,
                     epi_week, gt_category_total, load_gt, load_phc_state, minmax_100, rolling_correlation)
 
 PANELS = [dict(letter="A", state="SP", name="São Paulo", category="diseases", lag=0),
@@ -73,4 +73,4 @@ for i, (ax, p, (d, corr, _)) in enumerate(zip(axes, PANELS, data)):
                  loc="left", fontsize=17, pad=10)
     ax.text(-0.045, 1.07, p["letter"], transform=ax.transAxes, fontsize=30, fontweight="bold",
             family="serif", va="bottom", ha="right")
-plt.savefig(FIG_MAIN / "fig2_rolling_correlation.png", dpi=300, bbox_inches="tight")
+save_figure(plt.gcf(), FIG_MAIN / "fig2_rolling_correlation.png")
