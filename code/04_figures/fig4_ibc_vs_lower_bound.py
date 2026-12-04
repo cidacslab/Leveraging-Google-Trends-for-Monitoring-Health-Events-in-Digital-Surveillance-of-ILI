@@ -10,7 +10,7 @@ from matplotlib.transforms import Bbox
 from scipy.stats import spearmanr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import COLOR_REGION, CORR, FIG_MAIN, REGION, REGION_ORDER, STABILITY_THRESHOLD
+from common import save_figure, COLOR_REGION, CORR, FIG_MAIN, REGION, REGION_ORDER, STABILITY_THRESHOLD
 
 SIZE, FS, FS_STATE = 70, 12, 9
 
@@ -26,12 +26,12 @@ for r in REGION_ORDER:
 a, b = np.polyfit(df["ibc"], df["low"], 1)   # linear trend, visual reference only
 xs = np.array([df["ibc"].min() - 2, df["ibc"].max() + 2])
 ax.plot(xs, a * xs + b, ls="--", color="#aaaaaa", lw=1.5, zorder=1)
-ax.axhline(STABILITY_THRESHOLD, ls=":", color="#d62728", lw=1.5, zorder=1)
+ax.axhline(STABILITY_THRESHOLD, ls=(0, (0.1, 2.5)), dash_capstyle="round", color="#d62728", lw=2.5, zorder=1)
 txt_thr = ax.text(76.3, STABILITY_THRESHOLD + 0.008, f"Stability threshold (LB = {STABILITY_THRESHOLD:.2f})",
                   color="#a0412d", fontsize=FS - 2, ha="right", va="bottom")
 txt_rho = ax.text(0.98, 0.03, f"Spearman ρ = {rho:.3f}, p = {p:.3f}", transform=ax.transAxes, ha="right",
                   va="bottom", fontsize=FS - 1, color="#555555")
-ax.set_xlabel("Brazilian Connectivity Index (IBC)", fontsize=FS)
+ax.set_xlabel("Brazilian Connectivity Index (BCI)", fontsize=FS)
 ax.set_ylabel("95% CI lower bound of rolling correlation (optimal lag)", fontsize=FS)
 ax.tick_params(labelsize=FS - 1)
 ax.spines[["top", "right"]].set_visible(False)
@@ -72,4 +72,4 @@ for _, row in df.iterrows():
     else:
         t = label(row, OPTIONS[0])
     obstacles.append(t.get_window_extent(renderer))
-plt.savefig(FIG_MAIN / "fig4_ibc_vs_lower_bound.png", dpi=300, bbox_inches="tight")
+save_figure(plt.gcf(), FIG_MAIN / "fig4_ibc_vs_lower_bound.png")

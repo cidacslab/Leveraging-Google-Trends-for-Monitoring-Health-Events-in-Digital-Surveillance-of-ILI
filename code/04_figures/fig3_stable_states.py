@@ -8,7 +8,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import (CATEGORIES, CATEGORY_LABEL, COLOR_GT, COLOR_REGION, CORR, FIG_MAIN, REGION, REGION_ORDER)
+from common import (save_figure, CATEGORIES, CATEGORY_LABEL, COLOR_GT, COLOR_REGION, CORR, FIG_MAIN, REGION, REGION_ORDER)
 
 X_SQUARE, X_LABEL, X_FIRST, DX, BAR = 0.0, 0.22, 1.25, 1.25, 1.0
 FS, C_EMPTY, C_TEXT, C_LINE, C_NONE = 12, "#efece4", "#444444", "#dddddd", "#d0d0d0"
@@ -55,4 +55,4 @@ for y, row in tab.iterrows():
 handles = [Line2D([], [], marker="s", ls="", markersize=11, color=COLOR_REGION[r], label=r) for r in REGION_ORDER]
 fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.1), ncol=len(handles), frameon=False,
            fontsize=FS - 1, handletextpad=0.4, columnspacing=1.4, labelcolor=C_TEXT)
-plt.savefig(FIG_MAIN / "fig3_stable_states.png", dpi=300, bbox_inches="tight")
+save_figure(plt.gcf(), FIG_MAIN / "fig3_stable_states.png")

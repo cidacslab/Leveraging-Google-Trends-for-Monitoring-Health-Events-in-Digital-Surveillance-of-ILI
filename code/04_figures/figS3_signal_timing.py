@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import CATEGORIES, FIG_SUPP, GROWTH
+from common import save_figure, CATEGORIES, FIG_SUPP, GROWTH
 
 LABELS = {"before_3wk": "GT 3 wk before", "before_2wk": "GT 2 wk before", "before_1wk": "GT 1 wk before",
           "same_week": "Same week", "after_1wk": "GT 1 wk after", "after_2wk": "GT 2 wk after",
@@ -45,5 +45,5 @@ for part, c in zip("ABC", CATEGORIES):
     ax.text(X_TOTAL, -0.75, "Total\n(n)", ha="center", va="bottom", fontsize=9, fontweight="bold",
             color="#333333", clip_on=False)
     plt.tight_layout()
-    plt.savefig(FIG_SUPP / f"figS3{part}_signal_timing_{c}.png", dpi=300, bbox_inches="tight")
+    save_figure(plt.gcf(), FIG_SUPP / f"figS3{part}_signal_timing_{c}.png")
     plt.close(fig)

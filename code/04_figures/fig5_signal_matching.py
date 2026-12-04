@@ -8,7 +8,7 @@ import pandas as pd
 from matplotlib.patches import Patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import (CATEGORIES, CATEGORY_LABEL, COLOR_GT, COLOR_PHC, CORR, FIG_MAIN, GROWTH, MA_WINDOW,
+from common import (save_figure, CATEGORIES, CATEGORY_LABEL, COLOR_GT, COLOR_PHC, CORR, FIG_MAIN, GROWTH, MA_WINDOW,
                     STUDY_END, epi_week, load_phc_state, match_growth_signals, near_phc_event, phc_rate)
 
 PANELS = [("SP", "São Paulo", "diseases"), ("TO", "Tocantins", "diseases"),
@@ -105,5 +105,5 @@ handles += [
     line(marker="|", color=C_FP, ms=11, mew=2, lw=0, label="GT growth signal outside PHC events (false positive)")]
 fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.075), ncol=4, frameon=False, fontsize=9)
 plt.tight_layout()
-for ext in ("png", "pdf"):
-    plt.savefig(FIG_MAIN / f"fig5_signal_matching.{ext}", dpi=200, bbox_inches="tight")
+plt.savefig(FIG_MAIN / "fig5_signal_matching.pdf", bbox_inches="tight")
+save_figure(plt.gcf(), FIG_MAIN / "fig5_signal_matching.png", dpi=200)
